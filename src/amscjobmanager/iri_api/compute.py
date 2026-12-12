@@ -253,7 +253,8 @@ def executeBatchJobCompat(machine: str, script_body: str,
             "stderr_path": f"{job_run_dir}/err.log",
             "resources": {
                 "node_count": nodes,
-                "exclusive_node_use": exclusive,
+                # exclusive_node_use omitted: ALCF IRI returns 501 "not supported yet"
+                # (local workaround; report upstream — this field breaks all ALCF submits)
             },
             "attributes": attributes,
         }
